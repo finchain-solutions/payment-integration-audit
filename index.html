@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>How a payment integration loses money: live audit of a small shop</title>
+    <meta name="description" content="Switch protections on and off in an example shop and watch the audit find double charges, forged payments and lost answers. Open source, by FinChain Solutions." />
+    <meta property="og:title" content="How a payment integration loses money" />
+    <meta property="og:description" content="A live audit of an example shop: double charges, forged payments, lost answers, and how to fix each one." />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='4' fill='%2317222d'/%3E%3Cpath d='M4 8.5l3 3 5-7' fill='none' stroke='%2376d6a4' stroke-width='2'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="web/demo.css" />
+  </head>
+  <body>
+    <header class="top">
+      <h1>How does a payment integration lose money?</h1>
+      <p>This page holds a small shop and the audit that attacks it. Switch protections on and off: the audit runs again in a second. No real payments.</p>
+      <p class="links"><a href="https://github.com/finchain-solutions/payment-integration-audit">Source code</a> <code>npx github:finchain-solutions/payment-integration-audit demo</code></p>
+    </header>
+    <main>
+      <form id="shop" aria-label="Protections of the shop">
+        <h2>The shop</h2>
+        <div class="presets">
+          <button type="button" data-preset="none">No protection</button><button type="button" data-preset="usual">A usual first version</button><button type="button" data-preset="all">Everything fixed</button>
+        </div>
+        <div id="fixes"></div>
+      </form>
+      <div id="report" class="report" aria-live="polite"><p class="wait">Running the audit…</p></div>
+    </main>
+    <footer>Want this for your own system? Run the command on your test environment, or <a href="https://finchain-solutions.com/en/services/payments/payment-integration-audit/">let our engineers read the code</a>: five working days, from $520.</footer>
+    <script type="module" src="web/demo.js"></script>
+  </body>
+</html>

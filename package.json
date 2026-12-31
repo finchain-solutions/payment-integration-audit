@@ -1,0 +1,28 @@
+{
+  "name": "payment-integration-audit",
+  "version": "1.0.0",
+  "description": "One command that tests a payment integration for double charges, forged webhooks and lost payments, and explains how to fix them.",
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "bin": { "payaudit": "bin/payaudit.js" },
+  "exports": {
+    ".": "./src/engine.js",
+    "./provider": "./src/provider.js",
+    "./sign": "./src/sign.js",
+    "./report": "./src/report.js",
+    "./serve": "./src/serve.js"
+  },
+  "files": ["bin", "src", "examples"],
+  "scripts": {
+    "test": "node --test",
+    "typecheck": "tsc",
+    "docs": "node docs/make-checks.js",
+    "demo": "node bin/payaudit.js demo --html report.html --fail-on never"
+  },
+  "keywords": ["payments", "webhook", "stripe", "idempotency", "testing", "audit"],
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "7.1.2"
+  }
+}
